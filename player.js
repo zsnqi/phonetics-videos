@@ -45,6 +45,7 @@ function openFilm(id) {
       return {...f, file:url('mp4'), poster:url('jpg'), thumb:url('jpg').replace('.jpg','-s.jpg'), vtt:url('vtt')};
     });
     $('ol').replaceChildren();
+    $('ol').style.setProperty('--half', Math.ceil(films.length/2));
     lessons = films.map(makeLesson);
   }
   const index = Math.max(0,films.findIndex(f => f.id === id));

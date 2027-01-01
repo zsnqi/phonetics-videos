@@ -242,3 +242,17 @@ body:has(.fallback) {overflow:hidden}
 @media(prefers-reduced-motion:reduce) {
   * {transition:none!important;animation:none!important}
 }
+/* iPad upright: large film, two columns of lessons under it */
+@media(min-width:700px) and (orientation:portrait) {
+  main {
+    --row:78px;
+    grid-template-areas:"heading" "player" "list";
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto;
+    width:min(94%,860px);
+    row-gap:16px;
+    margin:2svh auto;
+  }
+  #player {width:min(100%,46svh)}
+  ol {grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--half,4),auto);grid-auto-flow:column;gap:5px 14px}
+}
