@@ -181,8 +181,15 @@ function failed() {
 video.onerror = failed;
 $('#retry').onclick = () => { select(current,resume); start(); };
 
+let tappedAway = false;
+function hide() {
+  clearTimeout(hideTimer);
+  tappedAway = true;
+  player.classList.add('idle');
+}
 function reveal() {
   clearTimeout(hideTimer);
+  tappedAway = false;
   player.classList.remove('idle');
   if (!video.paused && !dragging) {
     hideTimer = setTimeout(() => {
@@ -268,15 +275,20 @@ video.onclick = e => {
   const time = performance.now();
   if (lastTap?.half === half && time-lastTap.time < 330) {
     jump(half*10);
+    if (lastTap.wasHidden) hide();
     lastTap = null;
   } else {
-    lastTap = {half,time};
-    reveal();
+    const wasHidden = player.classList.contains('idle');
+    lastTap = {half,time,wasHidden};
+    if (wasHidden) reveal();
+    else hide();
   }
 };
-player.onpointermove = e => { if (e.pointerType === 'mouse') reveal(); };
+// After a click hides the buttons, the mouse shows them again only on a new visit or click.
+player.onpointermove = e => { if (e.pointerType === 'mouse' && !tappedAway) reveal(); };
+player.onpointerleave = e => { if (e.pointerType === 'mouse') tappedAway = false; };
 player.onfocusin = reveal;
-player.onfocusout = reveal;
+player.onfocusout = () => { if (!player.classList.contains('idle')) reveal(); };
 
 function renderText() {
   if (!track) return;
