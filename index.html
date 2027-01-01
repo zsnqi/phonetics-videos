@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1b1740">
+  <link rel="icon" href="data:,">
+  <title>الشابتر السادس</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+  <h1>
+    <svg viewBox="0 0 36 32" aria-hidden="true"><path d="M3 14v4m7-10v16m8-21v26m8-20v14m7-9v4"/></svg>
+    <span>الشابتر السادس</span>
+  </h1>
+  <nav aria-label="الشابترات" hidden></nav>
+  </header>
+  <section id="player" aria-label="مشغل الفيديو" dir="ltr">
+    <video playsinline preload="metadata" aria-label="المقطع الحالي"></video>
+    <div id="captions" dir="rtl" hidden></div>
+    <div id="controls">
+      <div class="transport">
+        <button id="back" aria-label="ارجعي 10 ثوان">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 2 10 8l6 6M11 8a16 16 0 1 1-6 9"/><text x="20" y="28">10</text></svg>
+        </button>
+        <button id="play" aria-label="شغلي المقطع">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path class="start" d="M8 5.7Q8 2.4 11 4L28 14Q31 16 28 18L11 28Q8 29.6 8 26.3Z"/><path class="pause" d="M10 7v18M22 7v18"/></svg>
+        </button>
+        <button id="forward" aria-label="تقدمي 10 ثوان">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M24 2 30 8l-6 6M29 8a16 16 0 1 0 6 9"/><text x="20" y="28">10</text></svg>
+        </button>
+      </div>
+      <div class="timeline">
+        <div class="rail"><div id="buffer"></div><div id="played"></div></div>
+        <input id="seek" type="range" min="0" max="20" step="0.01" value="0" aria-label="موضع المقطع">
+      </div>
+      <div class="tools">
+        <div class="time"><span id="now">0:00</span> / <span id="duration">0:20</span></div>
+        <button id="cc" aria-label="الترجمة" aria-pressed="false">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="4"/><path d="M7 13h3m4 0h7M7 18h8m4 0h2"/></svg>
+        </button>
+        <button id="speed" aria-label="سرعة التشغيل">1×</button>
+        <button id="full" aria-label="ملء الشاشة">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path class="expand" d="M4 11V5h6m8 0h6v6m0 6v6h-6m-8 0H4v-6"/><path class="shrink" d="M10 5v6H4m20 0h-6V5m0 18v-6h6M4 17h6v6"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="jump" hidden></div>
+    <div id="loading" role="status" aria-label="جاري التحميل" hidden></div>
+    <div id="failure" class="overlay" dir="rtl" role="alert" hidden>
+      تعذر تشغيل المقطع
+      <button id="retry">حاولي مرة ثانية</button>
+    </div>
+    <div id="end" class="overlay" dir="rtl" hidden>
+      <button id="next"><span></span><strong></strong></button>
+    </div>
+  </section>
+  <ol aria-label="مقاطع الشابتر السادس"></ol>
+</main>
+</body>
+</html>
