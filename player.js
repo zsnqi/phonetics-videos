@@ -42,7 +42,7 @@ function openFilm(id) {
     films = chapter.films.map(f => {
       const path = 'videos/' + f.id.replace('-', '/');
       const url = ext => path + '.' + ext + '?v=' + f.version;
-      return {...f, file:url('mp4'), poster:url('jpg'), vtt:url('vtt')};
+      return {...f, file:url('mp4'), poster:url('jpg'), thumb:url('jpg').replace('.jpg','-s.jpg'), vtt:url('vtt')};
     });
     $('ol').replaceChildren();
     lessons = films.map(makeLesson);
@@ -55,7 +55,7 @@ function makeLesson(film,index) {
   const li = document.createElement('li');
   li.innerHTML = `<button class="lesson">
     <span class="num">${index+1}</span>
-    <img alt="" src="${film.poster}">
+    <img alt="" src="${film.thumb}">
     <span class="name"><span></span><small dir="ltr">${clock(film.seconds)}</small></span>
     <svg role="img" aria-label="تمت المشاهدة" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
   </button>`;
